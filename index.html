@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="clc.css">
+</head>
+<body class="bg-white text-gray-800 font-sans" style="padding: 24px 48px;">
+
+<div style="max-width: 1024px; margin: 0 auto;">
+    <h1 class="text-4xl text-center font-bold" style="margin-bottom: 40px;">İndi hesablayın</h1>
+    <input type="radio" id="tab1" name="myTabs" checked>
+    <input type="radio" id="tab2" name="myTabs">
+    <input type="radio" id="tab3" name="myTabs">
+    <input type="radio" id="tab4" name="myTabs">
+
+    <div>
+        <div class="buttons-wrapper" style="display:flex; justify-content:center; gap:16px; margin-bottom:48px; flex-wrap:wrap;">
+            <label for="tab1" class="tab-label">Kredit</label>
+            <label for="tab2" class="tab-label">Depozit</label>
+            <label for="tab3" class="tab-label">Avtomobil krediti</label>
+            <label for="tab4" class="tab-label">İpoteka</label>
+        </div>
+
+        <div>
+            <div id="kredit-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="flex flex-col gap-8 justify-center">
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Məbləğ</span>
+                                <span class="font-bold text-lg" id="k-mebleg-label">10000 ₼</span>
+                            </div>
+                            <input type="range" id="k-mebleg-range" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="300" max="50000" value="10000">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>300 ₼</span><span>50000 ₼</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Müddət</span>
+                                <span class="font-bold text-lg" id="k-muddet-label">12 ay</span>
+                            </div>
+                            <input type="range" id="k-muddet" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="3" max="59" value="12">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>3 ay</span><span>59 ay</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Faiz dərəcəsi</span>
+                                <span class="font-bold text-lg" id="k-faiz-label">12 %</span>
+                            </div>
+                            <input type="range" id="k-faiz" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="10.9" max="37.7" step="0.1" value="12">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>10.9 %</span><span>37.7 %</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#246bfd] text-white rounded-3xl p-10 flex flex-col justify-center items-center shadow-lg">
+                        <p class="mb-2">Aylıq kredit ödənişi</p>
+                        <h2 class="text-5xl font-bold mb-8"><span id="k-ayliq">888.49</span> <span class="text-3xl">₼</span></h2>
+                        <button class="bg-white text-black font-semibold w-full py-4 rounded-xl hover:bg-gray-100 transition">Davam et</button>
+                        <p class="text-sm mt-4 text-center text-blue-100">İlkin hesablama</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="depozit-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="flex flex-col gap-8 justify-center">
+                        <div style="display:flex; justify-content:space-between;">
+                            <div class="flex overflow-hidden p-1" id="dep-period-group">
+                                <button class="pill-btn active px-4 py-1 rounded-lg text-sm" data-group="dep-period" data-val="ayliq">Hər ay</button>
+                                <button class="pill-btn px-4 py-1 rounded-lg text-sm" data-group="dep-period" data-val="yearly">Hər il</button>
+                            </div>
+                            <div class="flex overflow-hidden p-1" id="dep-valyuta-group">
+                                <button class="pill-btn active px-4 py-1 rounded-lg text-sm" data-group="dep-valyuta" data-val="AZN">AZN</button>
+                                <button class="pill-btn px-4 py-1 rounded-lg text-sm" data-group="dep-valyuta" data-val="USD">USD</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Məbləğ</span>
+                                <span class="font-bold text-lg"><span id="d-mebleg-num">10000</span> <span class="dep-sym">₼</span></span>
+                            </div>
+                            <input type="range" id="d-mebleg" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="300" max="3000000" value="10000">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>300 <span class="dep-sym">₼</span></span><span>3000000 <span class="dep-sym">₼</span></span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-4">
+                                <span class="text-gray-500">Müddət</span>
+                            </div>
+                            <div style="display:flex; gap:12px;" id="dep-muddet-group">
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="1">1</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="3">3</button>
+                                <button class="round-btn active w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="6">6</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="12">12</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="18">18</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="24">24</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="dep-muddet" data-val="36">36</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#246bfd] text-white rounded-3xl p-10 flex flex-col justify-center shadow-lg">
+                        <div class="text-center mb-8 border-b border-blue-400 pb-8">
+                            <p class="mb-2">Ümumi qazanc</p>
+                            <h2 class="text-5xl font-bold"><span id="d-umumi">200.00</span> <span class="text-3xl dep-sym">₼</span></h2>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <div>
+                                <p class="text-sm text-blue-100 mb-1" id="d-period-label">Hər ay ödənilən faiz</p>
+                                <p class="text-2xl font-bold"><span id="d-ayliq">66.67</span> <span class="dep-sym">₼</span></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-blue-100 mb-1">Faiz dərəcəsi</p>
+                                <p class="text-2xl font-bold"><span id="d-faiz-label">8</span> %</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="avto-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="flex flex-col gap-6 justify-center">
+
+                        <div class="flex w-max overflow-hidden p-1 mb-2" id="avto-type-group">
+                            <button class="pill-btn active px-4 py-1 rounded-lg text-sm" data-group="avto-type" data-val="elektrik">Elektrik</button>
+                            <button class="pill-btn px-4 py-1 rounded-lg text-sm" data-group="avto-type" data-val="hibrid">Hibrid</button>
+                            <button class="pill-btn px-4 py-1 rounded-lg text-sm" data-group="avto-type" data-val="diger">Digər</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Avtomobilin qiyməti</span>
+                                <span class="font-bold text-lg" id="a-qiymet-label">50000 ₼</span>
+                            </div>
+                            <input type="range" id="a-qiymet" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="300" max="500000" value="50000">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>300 ₼</span><span>500000 ₼</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">İlkin ödəniş</span>
+                                <span class="font-bold text-lg" id="a-asagi-label">20 %</span>
+                            </div>
+                            <input type="range" id="a-asagi" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="10" max="90" value="20">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>10 %</span><span>90 %</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Kredit müddəti</span>
+                                <span class="font-bold text-lg" id="a-muddet-label">24 ay</span>
+                            </div>
+                            <input type="range" id="a-muddet" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="3" max="60" value="24">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>3 ay</span><span>60 ay</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#246bfd] text-white rounded-3xl p-8 flex flex-col justify-center shadow-lg">
+                        <div class="text-center mb-6 border-b border-blue-400 pb-6">
+                            <p class="mb-2">Aylıq kredit ödənişi</p>
+                            <h2 class="text-5xl font-bold"><span id="a-ayliq">1920.52</span> <span class="text-3xl">₼</span></h2>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">Kredit məbləği</p>
+                                <p class="text-xl font-bold"><span id="a-kredmebleg">40000</span> ₼</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">İllik faiz dərəcəsi</p>
+                                <p class="text-xl font-bold"><span id="a-faiz-label">14</span> %</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">Komissiya (0.5%, min 20 AZN)</p>
+                                <p class="text-xl font-bold"><span id="a-komissiya">200</span> ₼</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">Ümumi ödəniş</p>
+                                <p class="text-xl font-bold"><span id="a-umumi">46092.48</span> ₼</p>
+                            </div>
+                        </div>
+                        <button class="bg-white text-black font-semibold w-full py-4 rounded-xl hover:bg-gray-100 transition">Davam et</button>
+                        <p class="text-xs mt-3 text-center text-blue-100">İlkin hesablama</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ipoteka-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="flex flex-col gap-8 justify-center">
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Kredit məbləği</span>
+                                <span class="font-bold text-lg" id="i-mebleg-label">100000 ₼</span>
+                            </div>
+                            <input type="range" id="i-mebleg" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="1" max="500000" value="100000">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>1 ₼</span><span>500000 ₼</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500">Müddət</span>
+                                <span class="font-bold text-lg" id="i-muddet-label">12 il</span>
+                            </div>
+                            <input type="range" id="i-muddet" class="w-full accent-blue-600 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="1" max="25" value="12">
+                            <div class="flex justify-between mt-2 text-sm text-gray-400"><span>1 il</span><span>25 il</span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-4">
+                                <span class="text-gray-500">İllik faiz dərəcəsi</span>
+                            </div>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap;" id="ipoteka-faiz-group">
+                                <button class="round-btn active w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="4">4%</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="7">7%</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="8">8%</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="11">11%</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="12">12%</button>
+                                <button class="round-btn w-10 h-10 rounded-full flex items-center justify-center" data-group="ipoteka-faiz" data-val="13">13%</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#246bfd] text-white rounded-3xl p-10 flex flex-col justify-center shadow-lg">
+                        <div class="text-center mb-6 border-b border-blue-400 pb-6">
+                            <p class="mb-2">Aylıq kredit ödənişi</p>
+                            <h2 class="text-5xl font-bold"><span id="i-ayliq">1313.42</span> <span class="text-3xl">₼</span></h2>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">Kredit məbləği</p>
+                                <p class="text-xl font-bold"><span id="i-mebleg-res">100000</span> ₼</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-100 mb-1">İllik faiz dərəcəsi</p>
+                                <p class="text-xl font-bold"><span id="i-faiz-res">12</span> %</p>
+                            </div>
+                        </div>
+                        <button class="bg-white text-black font-semibold w-full py-4 rounded-xl hover:bg-gray-100 transition">Davam et</button>
+                        <p class="text-xs mt-4 text-center text-blue-100">İlkin hesablama</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+    <script>
+            document.addEventListener('click', function(e) {
+            const btn = e.target.closest('[data-group]')
+            if (!btn) return
+
+            const group = btn.dataset.group
+            const val = btn.dataset.val
+
+            const hamisi = document.querySelectorAll('[data-group="' + group + '"]')
+            for (let i = 0; i < hamisi.length; i++) {
+                hamisi[i].classList.remove('active')
+            }
+            btn.classList.add('active')
+
+            if (group == 'dep-period') {
+                depPeriod = val
+                depozitGoster()
+            }
+            if (group == 'dep-valyuta') {
+                depValyuta = val
+                depozitGoster()
+            }
+            if (group == 'dep-muddet') {
+                depMuddet = parseInt(val)
+                depozitGoster()
+            }
+            if (group == 'avto-type') {
+                avtoNov = val
+                avtoGoster()
+            }
+            if (group == 'ipoteka-faiz') {
+                ipotekaFaiz = parseInt(val)
+                ipotekaGoster()
+            }
+        })
+    </script>
+
+    <script src="clc.js"></script>
+</body>
+</html>

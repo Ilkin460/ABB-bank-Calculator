@@ -1,0 +1,50 @@
+#tab1, #tab2, #tab3, #tab4 { display: none; }
+#kredit-content, #depozit-content, #avto-content, #ipoteka-content { display: none; }
+
+#tab1:checked ~ div #kredit-content { display: block; }
+#tab2:checked ~ div #depozit-content { display: block; }
+#tab3:checked ~ div #avto-content { display: block; }
+#tab4:checked ~ div #ipoteka-content { display: block; }
+
+#tab1:checked ~ div .buttons-wrapper label[for="tab1"],
+#tab2:checked ~ div .buttons-wrapper label[for="tab2"],
+#tab3:checked ~ div .buttons-wrapper label[for="tab3"],
+#tab4:checked ~ div .buttons-wrapper label[for="tab4"] {
+    background: #000;
+    color: white;
+}
+
+.tab-label {
+    cursor: pointer;
+    padding: 8px 24px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-label:hover { background: #e8f0fe; }
+
+.pill-btn {
+    cursor: pointer;
+}
+.pill-btn.active {
+    background: white;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+.round-btn {
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.round-btn.active {
+    border: 2px solid black;
+    font-weight: 700;
+    background: white;
+    color: black;
+}
+.round-btn:not(.active) {
+    background: #f9fafb;
+    color: #6b7280;
+    border: none;
+}
